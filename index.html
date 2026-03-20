@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mini City Driver 3D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="hud">
+    <div>
+      <h1>Mini City Driver 3D</h1>
+      <p>Şehri keşfet, paket topla, polislerden kaç.</p>
+    </div>
+    <div class="stats">
+      <span id="score">Skor: 0</span>
+      <span id="heat">Aranma: 0</span>
+    </div>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <div class="controls">
+    <div class="left-controls">
+      <button data-control="left">◀</button>
+      <button data-control="right">▶</button>
+    </div>
+    <div class="right-controls">
+      <button data-control="accelerate">GAZ</button>
+      <button data-control="brake">FREN</button>
+      <button data-control="rotateLeft">⟲ Döndür</button>
+      <button data-control="rotateRight">⟳ Döndür</button>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <strong>Nasıl oynanır?</strong>
+    <ul>
+      <li>Sol/Sağ ile yön ver.</li>
+      <li>GAZ ile hızlan, FREN ile yavaşla.</li>
+      <li>Döndür tuşlarıyla aracı yerinde çevir.</li>
+      <li>Neon paketleri toplayıp skoru artır.</li>
+    </ul>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
