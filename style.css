@@ -1,0 +1,137 @@
+:root {
+  color-scheme: dark;
+  --bg: #07111d;
+  --panel: rgba(6, 16, 28, 0.78);
+  --accent: #30d5ff;
+  --accent-2: #ff4d6d;
+  --text: #eef6ff;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: Inter, Arial, sans-serif;
+  background: radial-gradient(circle at top, #173a5b 0%, var(--bg) 45%, #03070d 100%);
+  color: var(--text);
+}
+
+canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.hud,
+.info-card,
+.controls {
+  position: fixed;
+  z-index: 2;
+}
+
+.hud {
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.42), transparent);
+}
+
+.hud h1 {
+  margin: 0;
+  font-size: clamp(20px, 4vw, 30px);
+}
+
+.hud p,
+.stats span {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  gap: 6px;
+  text-align: right;
+}
+
+.info-card {
+  left: 14px;
+  bottom: 160px;
+  width: min(300px, calc(100vw - 28px));
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+}
+
+.info-card ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.controls {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 16px;
+  gap: 16px;
+}
+
+.left-controls,
+.right-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  min-width: 72px;
+  min-height: 56px;
+  border: 0;
+  border-radius: 18px;
+  padding: 14px 18px;
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(180deg, rgba(55, 118, 193, 0.95), rgba(29, 69, 122, 0.95));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+button[data-control="rotateLeft"],
+button[data-control="rotateRight"] {
+  background: linear-gradient(180deg, rgba(209, 72, 99, 0.95), rgba(122, 31, 58, 0.95));
+}
+
+button:active,
+button.active {
+  transform: scale(0.96);
+  filter: brightness(1.15);
+}
+
+@media (max-width: 640px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .left-controls,
+  .right-controls {
+    justify-content: center;
+  }
+
+  .info-card {
+    bottom: 210px;
+  }
+}
